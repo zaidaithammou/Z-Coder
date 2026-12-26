@@ -1,0 +1,19 @@
+{
+  "label": "c1-guard5",
+  "timestamp": "2026-12-20T15:41:36.916535+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "c1_dev_task",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "26.4s tests_pass=True bug_fixed=True tools=3 reply=\"Now, let's rerun the tests.\"",
+      "seconds": 26.5
+    }
+  ]
+}

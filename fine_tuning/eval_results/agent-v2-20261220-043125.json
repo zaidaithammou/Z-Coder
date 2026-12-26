@@ -1,0 +1,17 @@
+{
+  "label": "agent-v2",
+  "timestamp": "2026-12-20T04:31:25.590194+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 1,
+  "passed": 1,
+  "score": 1.0,
+  "results": [
+    {
+      "scenario": "file_create",
+      "pass": true,
+      "detail": "marker file created with expected content",
+      "seconds": 39.8
+    }
+  ]
+}

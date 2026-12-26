@@ -1,0 +1,15 @@
+{
+  "total": 15,
+  "train": 14,
+  "val": 1,
+  "dropped": {
+    "bad_json": 0,
+    "bad_schema": 0,
+    "secret": 0,
+    "dup": 0
+  },
+  "seed": 42,
+  "sources": [
+    "fine_tuning/datasets/seed_coding_instruct.jsonl"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "summary": {
+    "label": "coder",
+    "model": "coder",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "timestamp": "2026-12-20T15:54:59.693539+00:00",
+    "total": 13,
+    "passed": 0,
+    "score": 0.0,
+    "by_category": {
+      "code_generation": [
+        0,
+        4
+      ],
+      "bug_detection": [
+        0,
+        1
+      ],
+      "debugging": [
+        0,
+        1
+      ],
+      "refactoring": [
+        0,
+        1
+      ],
+      "instruction_following": [
+        0,
+        1
+      ],
+      "test_failure_reasoning": [
+        0,
+        1
+      ],
+      "repo_understanding": [
+        0,
+        1
+      ],
+      "multi_file_modification": [
+        0,
+        1
+      ],
+      "code_explanation": [
+        0,
+        1
+      ],
+      "edge_cases": [
+        0,
+        1
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "gen_fizzbuzz",
+      "category": "code_generation",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "gen_two_sum",
+      "category": "code_generation",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "gen_retry",
+      "category": "code_generation",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "bug_mutable_default",
+      "category": "bug_detection",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "debug_traceback",
+      "category": "debugging",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "refactor_dup",
+      "category": "refactoring",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "instruction_json",
+      "category": "instruction_following",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "test_failure_reasoning",
+      "category": "test_failure_reasoning",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "repo_understanding",
+      "category": "repo_understanding",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "multi_file",
+      "category": "multi_file_modification",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "gen_fib",
+      "category": "code_generation",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "explain_code",
+      "category": "code_explanation",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    },
+    {
+      "id": "edge_empty",
+      "category": "edge_cases",
+      "pass": false,
+      "detail": "request error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "response": ""
+    }
+  ]
+}

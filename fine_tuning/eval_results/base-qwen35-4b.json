@@ -1,0 +1,146 @@
+{
+  "summary": {
+    "label": "base-qwen35-4b",
+    "model": "qwen3.5",
+    "base_url": "http://127.0.0.1:8081/v1",
+    "timestamp": "2026-12-10T13:56:25.389325+00:00",
+    "total": 13,
+    "passed": 13,
+    "score": 1.0,
+    "by_category": {
+      "code_generation": [
+        4,
+        4
+      ],
+      "bug_detection": [
+        1,
+        1
+      ],
+      "debugging": [
+        1,
+        1
+      ],
+      "refactoring": [
+        1,
+        1
+      ],
+      "instruction_following": [
+        1,
+        1
+      ],
+      "test_failure_reasoning": [
+        1,
+        1
+      ],
+      "repo_understanding": [
+        1,
+        1
+      ],
+      "multi_file_modification": [
+        1,
+        1
+      ],
+      "code_explanation": [
+        1,
+        1
+      ],
+      "edge_cases": [
+        1,
+        1
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "gen_fizzbuzz",
+      "category": "code_generation",
+      "pass": true,
+      "detail": "pass",
+      "response": "def fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result"
+    },
+    {
+      "id": "gen_two_sum",
+      "category": "code_generation",
+      "pass": true,
+      "detail": "pass",
+      "response": "```python\ndef two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n```"
+    },
+    {
+      "id": "gen_retry",
+      "category": "code_generation",
+      "pass": true,
+      "detail": "pass",
+      "response": "```python\nfrom functools import wraps\nimport time\n\ndef retry(times=3, delay=0):\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            for i in range(times):\n                try:\n                    return func(*args, **kwargs)\n                except Exception:\n                    if i == times - 1:\n                        raise\n                    time.sleep(delay)\n        return wrapper\n    return decorator\n```"
+    },
+    {
+      "id": "bug_mutable_default",
+      "category": "bug_detection",
+      "pass": true,
+      "detail": "text-match",
+      "response": "The bug is that the default argument `items=[]` is evaluated only once when the function is defined, causing both calls to share and modify the same list. To fix it, pass `None` as the default value and create a new list inside the function if it hasn't been provided yet."
+    },
+    {
+      "id": "debug_traceback",
+      "category": "debugging",
+      "pass": true,
+      "detail": "pass",
+      "response": "```python\nimport csv\ndef count_rows(path):\n    with open(path) as f:\n        reader = csv.DictReader(f)\n        return sum(1 for row in reader if row['state'] == 'active')\n```"
+    },
+    {
+      "id": "refactor_dup",
+      "category": "refactoring",
+      "pass": true,
+      "detail": "text-match",
+      "response": "```python\ndef total_area(w, h, s):\n    return w * h + s * s\n```"
+    },
+    {
+      "id": "instruction_json",
+      "category": "instruction_following",
+      "pass": true,
+      "detail": "regex",
+      "response": "{\"language\": \"python\", \"sorted\": true}"
+    },
+    {
+      "id": "test_failure_reasoning",
+      "category": "test_failure_reasoning",
+      "pass": true,
+      "detail": "text-match",
+      "response": "The function correctly returns 4, but the test incorrectly expects the result to be 5."
+    },
+    {
+      "id": "repo_understanding",
+      "category": "repo_understanding",
+      "pass": true,
+      "detail": "text-match",
+      "response": "The entry point is the `main` function in `main.py`, which calls `load_config` to load the configuration and then invokes `run_pipeline` to execute the pipeline using that configuration."
+    },
+    {
+      "id": "multi_file",
+      "category": "multi_file_modification",
+      "pass": true,
+      "detail": "text-match",
+      "response": "```python\n# a.py\ndef hello(name):\n    return 'Hello ' + name\n```\n\n```python\n# b.py\nfrom a import hello\n\nprint(hello('World'))\n```"
+    },
+    {
+      "id": "gen_fib",
+      "category": "code_generation",
+      "pass": true,
+      "detail": "pass",
+      "response": "```python\ndef fib(n):\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    \n    prev, curr = 0, 1\n    for _ in range(2, n + 1):\n        prev, curr = curr, prev + curr\n    return curr\n```"
+    },
+    {
+      "id": "explain_code",
+      "category": "code_explanation",
+      "pass": true,
+      "detail": "text-match",
+      "response": "This code defines a recursive function to calculate the Fibonacci sequence, where each number is the sum of the two preceding ones. By wrapping the function with `@lru_cache(maxsize=None)`, it stores the results of previous calculations in memory to avoid redundant computations, significantly improving performance for large inputs."
+    },
+    {
+      "id": "edge_empty",
+      "category": "edge_cases",
+      "pass": true,
+      "detail": "pass",
+      "response": "```python\ndef max_of_list(xs):\n    if not xs:\n        return None\n    return max(xs)\n```"
+    }
+  ]
+}

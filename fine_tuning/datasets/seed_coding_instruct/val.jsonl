@@ -1,0 +1,1 @@
+{"instruction": "What is wrong with using a mutable default argument? Give an example.", "input": "", "output": "Mutable default arguments (like items=[]) are created once at function definition time and shared across all calls, so state leaks between calls. Use items=None and initialize inside the function instead."}

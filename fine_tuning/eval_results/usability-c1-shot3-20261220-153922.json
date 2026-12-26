@@ -1,0 +1,19 @@
+{
+  "label": "c1-shot3",
+  "timestamp": "2026-12-20T15:39:22.678596+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "c1_dev_task",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "26.9s tests_pass=False bug_fixed=False tools=3 reply='The bug in `calc.py` is in the `add` function. The function is returning `a + b` instead of `a + b +'",
+      "seconds": 27.0
+    }
+  ]
+}

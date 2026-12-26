@@ -1,0 +1,19 @@
+{
+  "label": "d1-fix3",
+  "timestamp": "2026-12-20T05:14:46.395327+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "d1_multi_call",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='The first word of `a.txt` is \"first\" and the first word of `b.txt` is \"second\".' tools=['read_file', 'read_file']",
+      "seconds": 3.4
+    }
+  ]
+}

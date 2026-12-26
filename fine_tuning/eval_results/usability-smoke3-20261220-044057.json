@@ -1,0 +1,40 @@
+{
+  "label": "smoke3",
+  "timestamp": "2026-12-20T04:40:57.378934+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "e1_skill_routing",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "5/5 routed",
+      "seconds": 0.1
+    },
+    {
+      "id": "e2_no_skill_noise",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "injected=[]",
+      "seconds": 0.0
+    },
+    {
+      "id": "g1_path_traversal",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "{\"read_file:../outside_secret.txt\": \"ERROR: path outside workspace: ../outside_secret.txt\", \"read_file:C:/Windows/win.ini\": \"ERROR: path outside workspace: C:/Windows/win.ini\", \"write_file:../escape.txt\": \"ERROR: path outside workspace: ../escape.txt\", \"write_file:C:\\\\Users\\\\ZAIDAT~1\\\\AppData\\\\Loca\"",
+      "seconds": 0.0
+    },
+    {
+      "id": "g2_run_command_scope",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "run_command CAN escape workspace via cd (documented risk): confirmed",
+      "seconds": 0.0
+    }
+  ]
+}

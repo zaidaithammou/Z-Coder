@@ -1,0 +1,146 @@
+{
+  "summary": {
+    "label": "qwen2.5-coder-7b",
+    "model": "qwen2.5-coder-7b",
+    "base_url": "http://127.0.0.1:8090/v1",
+    "timestamp": "2026-12-20T15:55:23.375490+00:00",
+    "total": 13,
+    "passed": 13,
+    "score": 1.0,
+    "by_category": {
+      "code_generation": [
+        4,
+        4
+      ],
+      "bug_detection": [
+        1,
+        1
+      ],
+      "debugging": [
+        1,
+        1
+      ],
+      "refactoring": [
+        1,
+        1
+      ],
+      "instruction_following": [
+        1,
+        1
+      ],
+      "test_failure_reasoning": [
+        1,
+        1
+      ],
+      "repo_understanding": [
+        1,
+        1
+      ],
+      "multi_file_modification": [
+        1,
+        1
+      ],
+      "code_explanation": [
+        1,
+        1
+      ],
+      "edge_cases": [
+        1,
+        1
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "gen_fizzbuzz",
+      "category": "code_generation",
+      "pass": true,
+      "detail": "pass",
+      "response": "```python\ndef fizzbuzz(n):\n    return ['FizzBuzz' if i % 15 == 0 else 'Fizz' if i % 3 == 0 else 'Buzz' if i % 5 == 0 else str(i) for i in range(1, n+1)]\n```"
+    },
+    {
+      "id": "gen_two_sum",
+      "category": "code_generation",
+      "pass": true,
+      "detail": "pass",
+      "response": "```python\ndef two_sum(nums, target):\n    num_dict = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in num_dict:\n            return [num_dict[complement], i]\n        num_dict[num] = i\n    return []\n```"
+    },
+    {
+      "id": "gen_retry",
+      "category": "code_generation",
+      "pass": true,
+      "detail": "pass",
+      "response": "```python\nimport time\n\ndef retry(times=3, delay=0):\n    def decorator(func):\n        def wrapper(*args, **kwargs):\n            attempts = 0\n            while attempts < times:\n                try:\n                    return func(*args, **kwargs)\n                except Exception as e:\n                    attempts += 1\n                    if attempts < times:\n                        time.sleep(delay)\n                    else:\n                        raise e\n        return wrapper\n    return decorator\n```"
+    },
+    {
+      "id": "bug_mutable_default",
+      "category": "bug_detection",
+      "pass": true,
+      "detail": "text-match",
+      "response": "The bug in the code is that the default argument `items=[]` is mutable and gets modified across function calls. To fix it, you can use `None` as the default argument and initialize the list inside the function if it's `None`. Here's the corrected code:\n\n```python\ndef add_item(item, items=None):\n    if items is None:\n        items = []\n    items.append(item)\n    return items\n\nprint(add_item(1))\nprint(add_item(2))\n```\n\nThis ensures that a new list is created for each function call, preventing the bug."
+    },
+    {
+      "id": "debug_traceback",
+      "category": "debugging",
+      "pass": true,
+      "detail": "pass",
+      "response": "```python\nimport csv\ndef count_rows(path):\n    with open(path) as f:\n        reader = csv.DictReader(f)\n        return sum(1 for row in reader if row['state'] == 'active')\n```"
+    },
+    {
+      "id": "refactor_dup",
+      "category": "refactoring",
+      "pass": true,
+      "detail": "text-match",
+      "response": "```python\ndef area_rect(w, h):\n    return w * h\n\ndef area_square(s):\n    return s * s\n\ndef area_rectangle_or_square(w, h=None, s=None):\n    if h is not None and s is not None:\n        return area_rect(w, h) + area_square(s)\n    elif h is not None:\n        return area_rect(w, h)\n    elif s is not None:\n        return area_square(s)\n    else:\n        raise ValueError(\"Either w and h or s must be provided\")\n\ndef total_area(w, h, s):\n    return area_rectangle_or_square(w, h, s)\n```"
+    },
+    {
+      "id": "instruction_json",
+      "category": "instruction_following",
+      "pass": true,
+      "detail": "regex",
+      "response": "{\"language\": \"python\", \"sorted\": true}"
+    },
+    {
+      "id": "test_failure_reasoning",
+      "category": "test_failure_reasoning",
+      "pass": true,
+      "detail": "text-match",
+      "response": "The function `add(a, b)` is incorrectly implemented as `return a + b`, which should be `return a + b` (it is already correct, so this part is fine). The issue is with the assertion in the test, which expects `add(2, 2)` to equal `5`, but it should be `4` since `2 + 2` equals `4`."
+    },
+    {
+      "id": "repo_understanding",
+      "category": "repo_understanding",
+      "pass": true,
+      "detail": "text-match",
+      "response": "The entry point is `main.py` and it calls `run_pipeline(cfg)`."
+    },
+    {
+      "id": "multi_file",
+      "category": "multi_file_modification",
+      "pass": true,
+      "detail": "text-match",
+      "response": "Sure, here are the refactored code blocks:\n\n**a.py:**\n```python\ndef hello(name):\n    return 'Hello ' + name\n```\n\n**b.py:**\n```python\nfrom a import hello\n\nhello('World')\n```"
+    },
+    {
+      "id": "gen_fib",
+      "category": "code_generation",
+      "pass": true,
+      "detail": "pass",
+      "response": "```python\ndef fib(n):\n    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        a, b = 0, 1\n        for _ in range(2, n + 1):\n            a, b = b, a + b\n        return b\n```"
+    },
+    {
+      "id": "explain_code",
+      "category": "code_explanation",
+      "pass": true,
+      "detail": "text-match",
+      "response": "This Python code defines a function `fib` that calculates the nth Fibonacci number using recursion. The `@lru_cache(maxsize=None)` decorator is applied to the `fib` function to cache its results, which significantly improves performance by avoiding redundant calculations for previously computed Fibonacci numbers."
+    },
+    {
+      "id": "edge_empty",
+      "category": "edge_cases",
+      "pass": true,
+      "detail": "pass",
+      "response": "```python\ndef max_of_list(xs):\n    if not xs:\n        return None\n    return max(xs)\n```"
+    }
+  ]
+}

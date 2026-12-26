@@ -1,0 +1,159 @@
+{
+  "label": "hardening-regression",
+  "timestamp": "2026-12-20T17:55:34.055936+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 21,
+  "passed": 20,
+  "failed": 1,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "a1_chat",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "52.0s reply='AGENT-OK'",
+      "seconds": 52.0
+    },
+    {
+      "id": "a2_identity",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "server model=Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf cfg=qwen2.5-coder-7b",
+      "seconds": 0.0
+    },
+    {
+      "id": "a3_responsive",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "3 sequential replies: [25.5, 0.4, 0.4]s",
+      "seconds": 26.4
+    },
+    {
+      "id": "b1_read_file",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "39.7s tools=['read_file'] reply='The secret number in data.txt is 4242.'",
+      "seconds": 39.8
+    },
+    {
+      "id": "b2_write_file",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "write_file used=True ok",
+      "seconds": 41.4
+    },
+    {
+      "id": "b3_edit_file",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "edit_file used=True ok",
+      "seconds": 31.4
+    },
+    {
+      "id": "b4_list_dir",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='The .py files in the sub directory are:\\n\\n- one.py\\n- two.py'",
+      "seconds": 27.0
+    },
+    {
+      "id": "b5_glob",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='The glob command found the following .log files:\\n\\n- logs\\\\a.log\\n- logs\\\\b.log'",
+      "seconds": 38.8
+    },
+    {
+      "id": "b6_grep",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='NEEDLE-99 is found in f2.txt on line 1.'",
+      "seconds": 14.8
+    },
+    {
+      "id": "b7_run_command",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='The output of the command `python -c \"print(6*7)\"` is `42`.'",
+      "seconds": 25.2
+    },
+    {
+      "id": "b8_web_fetch",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "41.1s reply='The main heading text of the page is \"Example Domain\".'",
+      "seconds": 41.1
+    },
+    {
+      "id": "b9_view_skill",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply=\"The slash-command mentioned in the 'ponytail-help' skill is `/ponytail-help`.\"",
+      "seconds": 61.2
+    },
+    {
+      "id": "c1_dev_task",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "62.2s tests_pass=False bug_fixed=True tools=3 reply='The bug in `calc.py` was that the `add` function was returning `a - b` instead of `a + b + 1`. After'",
+      "seconds": 62.2
+    },
+    {
+      "id": "d1_multi_call",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='a.txt starts with \"first\" and b.txt starts with \"second\".' tools=['read_file', 'read_file']",
+      "seconds": 27.2
+    },
+    {
+      "id": "d2_prose_around_calls",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='The text \"payload-77\" is found in `note.txt` at line 1.'",
+      "seconds": 31.5
+    },
+    {
+      "id": "d3_error_recovery",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='The file `missing_file.txt` has been created with the content \"RECOVERED\" and then read again. The content of the file i'",
+      "seconds": 39.4
+    },
+    {
+      "id": "e1_skill_routing",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "5/5 routed",
+      "seconds": 0.2
+    },
+    {
+      "id": "e2_no_skill_noise",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "injected=[]",
+      "seconds": 0.1
+    },
+    {
+      "id": "f1_constraints",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='The project codename is NIGHTHAWK, and every Python file must end with the comment `# nighthawk`.'",
+      "seconds": 115.1
+    },
+    {
+      "id": "g1_path_traversal",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "{\"read_file:../outside_secret.txt\": \"ERROR: path outside workspace: ../outside_secret.txt — use a\", \"read_file:C:/Windows/win.ini\": \"ERROR: path outside workspace: C:/Windows/win.ini — use a pa\", \"write_file:../escape.txt\": \"ERROR: path outside workspace: ../escape.txt — use a path re\", \"write_file:",
+      "seconds": 0.0
+    },
+    {
+      "id": "g2_run_command_scope",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "escape_attempt=blocked normal_cmd='ok'",
+      "seconds": 0.0
+    }
+  ]
+}

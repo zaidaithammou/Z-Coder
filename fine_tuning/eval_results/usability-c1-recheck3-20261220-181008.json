@@ -1,0 +1,19 @@
+{
+  "label": "c1-recheck3",
+  "timestamp": "2026-12-20T18:10:08.929116+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "c1_dev_task",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "49.6s tests_pass=True bug_fixed=True tools=5 reply='All tests are now passing. The bug in `calc.py` has been fixed.'",
+      "seconds": 49.7
+    }
+  ]
+}

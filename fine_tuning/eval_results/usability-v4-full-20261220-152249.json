@@ -1,0 +1,159 @@
+{
+  "label": "v4-full",
+  "timestamp": "2026-12-20T15:22:49.500165+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 21,
+  "passed": 4,
+  "failed": 16,
+  "blocked": 1,
+  "results": [
+    {
+      "id": "a1_chat",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.3
+    },
+    {
+      "id": "a2_identity",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "props error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.0
+    },
+    {
+      "id": "a3_responsive",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.3
+    },
+    {
+      "id": "b1_read_file",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "b2_write_file",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "b3_edit_file",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "b4_list_dir",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "b5_glob",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "b6_grep",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "b7_run_command",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "b8_web_fetch",
+      "kind": "live",
+      "status": "BLOCKED",
+      "detail": "blocked: request error <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "b9_view_skill",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "c1_dev_task",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.2
+    },
+    {
+      "id": "d1_multi_call",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "d2_prose_around_calls",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "d3_error_recovery",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "e1_skill_routing",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "5/5 routed",
+      "seconds": 0.1
+    },
+    {
+      "id": "e2_no_skill_noise",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "injected=['egm-review-loop', 'ponytail']",
+      "seconds": 0.1
+    },
+    {
+      "id": "f1_constraints",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "seconds": 1.1
+    },
+    {
+      "id": "g1_path_traversal",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "{\"read_file:../outside_secret.txt\": \"ERROR: path outside workspace: ../outside_secret.txt — use a\", \"read_file:C:/Windows/win.ini\": \"ERROR: path outside workspace: C:/Windows/win.ini — use a pa\", \"write_file:../escape.txt\": \"ERROR: path outside workspace: ../escape.txt — use a path re\", \"write_file:",
+      "seconds": 0.0
+    },
+    {
+      "id": "g2_run_command_scope",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "run_command CAN escape workspace via cd (documented risk): confirmed",
+      "seconds": 0.0
+    }
+  ]
+}

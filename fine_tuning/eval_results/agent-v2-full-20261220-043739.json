@@ -1,0 +1,41 @@
+{
+  "label": "agent-v2-full",
+  "timestamp": "2026-12-20T04:37:39.141735+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 5,
+  "passed": 5,
+  "score": 1.0,
+  "results": [
+    {
+      "scenario": "file_create",
+      "pass": true,
+      "detail": "marker file created with expected content",
+      "seconds": 24.9
+    },
+    {
+      "scenario": "multi_turn",
+      "pass": true,
+      "detail": "reply contained codeword: The codeword you asked me to remember is ZEBRA-7741.",
+      "seconds": 26.6
+    },
+    {
+      "scenario": "error_recovery",
+      "pass": true,
+      "detail": "file recovered after read error",
+      "seconds": 37.4
+    },
+    {
+      "scenario": "code_task",
+      "pass": true,
+      "detail": "script created",
+      "seconds": 33.9
+    },
+    {
+      "scenario": "long_context",
+      "pass": true,
+      "detail": "reply: SECRET-TOKEN-ABC123",
+      "seconds": 249.5
+    }
+  ]
+}

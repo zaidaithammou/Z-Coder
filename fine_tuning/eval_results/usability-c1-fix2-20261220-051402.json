@@ -1,0 +1,19 @@
+{
+  "label": "c1-fix2",
+  "timestamp": "2026-12-20T05:14:02.820072+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "c1_dev_task",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "83.8s tests_pass=False bug_fixed=False tools=2 reply='The test in `test_calc.py` is failing because the `add` function is not returning the expected resul'",
+      "seconds": 83.9
+    }
+  ]
+}

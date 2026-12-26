@@ -1,0 +1,4 @@
+# Eval scripts intentionally exec model-generated code and catch broad
+# exceptions to record failures — those rules don't apply here.
+[lint]
+ignore = ["S102", "BLE001", "SIM115", "W605", "UP031"]

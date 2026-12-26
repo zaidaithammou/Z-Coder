@@ -1,0 +1,19 @@
+{
+  "label": "c1-recheck2",
+  "timestamp": "2026-12-20T18:01:00.144568+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "c1_dev_task",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "45.6s tests_pass=False bug_fixed=True tools=6 reply=\"The `add` function in `calc.py` is returning the wrong result. Let's fix it.\\n\\n**Summary:**\\n- Fixed t\"",
+      "seconds": 45.7
+    }
+  ]
+}

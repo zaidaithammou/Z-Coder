@@ -1,0 +1,5 @@
+# Agent package lint config.
+# BLE001/S110 are intentional here: the agent loop and CLI must never crash on
+# a tool or stream error — broad catches at those boundaries are the design.
+[lint]
+ignore = ["BLE001", "S110"]

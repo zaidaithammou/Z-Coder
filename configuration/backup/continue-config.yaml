@@ -1,0 +1,26 @@
+name: Local AI Workstation
+version: 1.0.0
+schema: v1
+models:
+  - name: Qwen2.5-Coder-7B (local)
+    provider: openai
+    model: qwen2.5-coder-7b
+    apiBase: http://127.0.0.1:8080/v1
+    apiKey: none
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 8192
+      maxTokens: 4096
+  - name: Qwen3.5-4B (local)
+    provider: openai
+    model: qwen3.5-4b
+    apiBase: http://127.0.0.1:8081/v1
+    apiKey: none
+    roles:
+      - chat
+    defaultCompletionOptions:
+      contextLength: 8192
+      maxTokens: 4096

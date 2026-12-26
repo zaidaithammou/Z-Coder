@@ -1,0 +1,29 @@
+# Model weights and third-party binaries (too large / not our code)
+models/
+applications/
+
+# Python environments and caches
+venv*/
+**/__pycache__/
+*.pyc
+.ruff_cache/
+*.egg-info/
+
+# Build output (release assets live on GitHub Releases)
+dist/
+build/
+zcoder/
+
+# Runtime data
+logs/
+agent_sessions/
+agent_memory.md
+agent/webui-settings.json
+*.log
+*.sse
+*.wav
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+nul

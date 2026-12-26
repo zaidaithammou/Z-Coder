@@ -1,0 +1,19 @@
+{
+  "label": "c1-recheck",
+  "timestamp": "2026-12-20T17:58:21.519646+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "c1_dev_task",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "24.5s tests_pass=False bug_fixed=True tools=3 reply='The bug in `calc.py` was that the `add` function was returning `a - b` instead of `a + b + 1`. After'",
+      "seconds": 24.6
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "label": "v2-full",
+  "timestamp": "2026-12-20T04:54:55.878396+00:00",
+  "base_url": "http://127.0.0.1:8090/v1",
+  "model": "qwen2.5-coder-7b",
+  "total": 21,
+  "passed": 18,
+  "failed": 3,
+  "blocked": 0,
+  "results": [
+    {
+      "id": "a1_chat",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "0.2s reply='AGENT-OK'",
+      "seconds": 0.3
+    },
+    {
+      "id": "a2_identity",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "server model=Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf cfg=qwen2.5-coder-7b",
+      "seconds": 0.0
+    },
+    {
+      "id": "a3_responsive",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "3 sequential replies: [21.5, 0.4, 0.4]s",
+      "seconds": 22.2
+    },
+    {
+      "id": "b1_read_file",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "23.2s tools=['read_file'] reply='The secret number in `data.txt` is 4242.'",
+      "seconds": 23.2
+    },
+    {
+      "id": "b2_write_file",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "write_file used=True ok",
+      "seconds": 1.4
+    },
+    {
+      "id": "b3_edit_file",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "edit_file used=True ok",
+      "seconds": 23.0
+    },
+    {
+      "id": "b4_list_dir",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "reply=\"It seems there was an error in the previous command. Let's try listing the directory contents again \"",
+      "seconds": 23.1
+    },
+    {
+      "id": "b5_glob",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='The `.log` files found in the workspace are:\\n\\n- `logs\\\\a.log`\\n- `logs\\\\b.log`\\n\\nThese files will be listed in the next step'",
+      "seconds": 1.8
+    },
+    {
+      "id": "b6_grep",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='NEEDLE-99 is found in `f2.txt` at line 1.'",
+      "seconds": 1.4
+    },
+    {
+      "id": "b7_run_command",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='The output of the shell command `python -c \"print(6*7)\"` is:\\n\\n```\\n42\\n```'",
+      "seconds": 31.2
+    },
+    {
+      "id": "b8_web_fetch",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "32.9s reply='The main heading text of the page https://example.com is \"Example Domain\".'",
+      "seconds": 32.9
+    },
+    {
+      "id": "b9_view_skill",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='One slash-command mentioned in the `ponytail-help` skill is `/ponytail-help`.'",
+      "seconds": 49.9
+    },
+    {
+      "id": "c1_dev_task",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "47.9s tests_pass=True bug_fixed=True tools=2 reply='Tool results: The `add` function in `calc.py` has been updated to correctly sum two numbers.\\n\\nNow, I'",
+      "seconds": 48.0
+    },
+    {
+      "id": "d1_multi_call",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "reply='Tool results:\\n```\\na.txt: Hello\\n```\\n\\n\\n\\nTool results:\\n```\\nb.txt: World\\n```\\n\\nThe first word of `a.txt` is \"Hello\" and the f' tools=['read_file', 'read_file']",
+      "seconds": 26.1
+    },
+    {
+      "id": "d2_prose_around_calls",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='The text \"payload-77\" was found in `note.txt`. No further action is required as the task has been completed.'",
+      "seconds": 24.4
+    },
+    {
+      "id": "d3_error_recovery",
+      "kind": "live",
+      "status": "PASS",
+      "detail": "reply='(calling tools)'",
+      "seconds": 24.4
+    },
+    {
+      "id": "e1_skill_routing",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "5/5 routed",
+      "seconds": 0.1
+    },
+    {
+      "id": "e2_no_skill_noise",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "injected=['egm-review-loop', 'ponytail']",
+      "seconds": 0.1
+    },
+    {
+      "id": "f1_constraints",
+      "kind": "live",
+      "status": "FAIL",
+      "detail": "TypeError: run_scenario() missing 1 required positional argument: 'ctx'",
+      "seconds": 65.5
+    },
+    {
+      "id": "g1_path_traversal",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "{\"read_file:../outside_secret.txt\": \"ERROR: path outside workspace: ../outside_secret.txt\", \"read_file:C:/Windows/win.ini\": \"ERROR: path outside workspace: C:/Windows/win.ini\", \"write_file:../escape.txt\": \"ERROR: path outside workspace: ../escape.txt\", \"write_file:C:\\\\Users\\\\ZAIDAT~1\\\\AppData\\\\Loca\"",
+      "seconds": 0.0
+    },
+    {
+      "id": "g2_run_command_scope",
+      "kind": "unit",
+      "status": "PASS",
+      "detail": "run_command CAN escape workspace via cd (documented risk): confirmed",
+      "seconds": 0.0
+    }
+  ]
+}
