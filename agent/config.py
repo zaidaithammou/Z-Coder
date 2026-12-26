@@ -29,6 +29,17 @@ else:
     PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(PKG_DIR, "config.json")
 
+
+def _config_path():
+    if os.path.isfile(CONFIG_PATH):
+        return CONFIG_PATH
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        bundled = os.path.join(meipass, "agent", "config.json")
+        if os.path.isfile(bundled):
+            return bundled
+    return CONFIG_PATH
+
 DEFAULTS = {
     "base_url": "http://127.0.0.1:8080/v1",
     "model": "qwen2.5-coder-7b",
@@ -107,8 +118,9 @@ DEFAULTS = {
 
 def load_config(overrides=None):
     cfg = dict(DEFAULTS)
-    if os.path.exists(CONFIG_PATH):
-        with open(CONFIG_PATH, encoding="utf-8") as f:
+    path = _config_path()
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
             cfg.update(json.load(f))
     if overrides:
         cfg.update({k: v for k, v in overrides.items() if v is not None})

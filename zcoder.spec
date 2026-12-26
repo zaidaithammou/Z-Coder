@@ -2,7 +2,7 @@
 from PyInstaller.utils.hooks import collect_submodules
 from PyInstaller.utils.hooks import collect_all
 
-datas = []
+datas = [("agent/config.json", "agent")]
 binaries = []
 hiddenimports = []
 hiddenimports += collect_submodules('agent')

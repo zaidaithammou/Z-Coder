@@ -2,6 +2,30 @@
 
 A local-first AI development environment optimized for an AMD RX 5700 XT (8 GB VRAM) + Ryzen 5 5600G + 24 GB RAM Windows 10 machine.
 
+## Quick start (fresh clone)
+
+The repo contains source, scripts, docs, and eval data only. These pieces are intentionally not committed (size or third-party binaries) and must be provided locally:
+
+| Needed | Where to get it | Expected location |
+|---|---|---|
+| GGUF model weights | `bartowski/Qwen2.5-Coder-7B-Instruct-GGUF` (Q4_K_M) | `models/coding/Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf` |
+| llama.cpp (Vulkan) Windows build | https://github.com/ggml-org/llama.cpp/releases | `applications/llama_cpp/llama-server.exe` |
+| Python deps | `pip install -r requirements.txt` in a venv | any venv |
+
+Then either run the bundled launcher (`scripts\startup\start-agent-web.bat`, which auto-starts llama-server on :8090 if the expected paths above exist) or start the pieces yourself:
+
+```bat
+:: 1. model server (OpenAI-compatible API on :8090)
+applications\llama_cpp\llama-server.exe -m models\coding\Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf -ngl 99 -c 32768 -b 512 -ub 512 --cache-type-k q8_0 --cache-type-v q8_0 -fa on --port 8090 --host 127.0.0.1
+
+:: 2. agent web UI on :8091
+python -m agent.webui
+```
+
+### Release build
+
+Prebuilt Windows packages are on the [Releases](https://github.com/zaidaithammou/Z-Coder/releases) page (`zcoder-vX.Y.Z-windows.zip`). Extract and run `zcoder.exe`; it serves the UI at http://127.0.0.1:8091 and opens it in your browser. You still need a running llama-server on `127.0.0.1:8090` (any install works), or place `llama-server.exe` under `applications/llama_cpp/` and the model under `models/coding/` inside the extracted folder for auto-start. Voice input additionally requires `faster-whisper` + `av` (bundled in the release exe; `pip install faster-whisper av` for source runs).
+
 ## Hardware
 
 | Component | Spec |
@@ -70,7 +94,7 @@ Functional test: OpenAI-compatible `/v1/chat/completions` verified — code gene
 
 ## Local agent (Codex-like CLI)
 
-`agent/` is a stdlib-only Python agent that wraps llama-server's OpenAI API
+`agent/` is a Python agent (stdlib core; `aiohttp` for the web UI) that wraps llama-server's OpenAI API
 with file/shell tools and an auto-loading skill system distilled from the
 project-engineering-orchestrator.
 

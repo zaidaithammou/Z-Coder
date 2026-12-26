@@ -27,3 +27,6 @@ agent/webui-settings.json
 Thumbs.db
 .DS_Store
 nul
+
+# Release archives
+*.zip
