@@ -25,6 +25,12 @@ from . import session as session_mod
 from . import stt
 from .agent import Agent
 
+MODEL_NAME = "Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf"
+MODEL_URL = (
+    "https://huggingface.co/bartowski/"
+    "Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/" + MODEL_NAME
+)
+
 INDEX_HTML = r"""<!doctype html>
 <html><head><meta charset="utf-8"><title>Z Coder</title>
 <style>
@@ -151,6 +157,12 @@ button.primary:disabled{opacity:.5;cursor:default}
 <div class="hint">The active chat is saved automatically and shows up under Recent conversations. Switching chats or workspace also saves pending messages.</div>
 <h4>Skills</h4>
 <div id="skillList" class="skill-list"></div>
+<h4>Model</h4>
+<div class="set-row"><div id="modelStatus" class="hint" style="margin-top:0">…</div>
+<div id="modelBarWrap" style="display:none;margin-top:8px"><div style="height:6px;background:var(--panel2);border-radius:99px;overflow:hidden"><div id="modelBarIn" style="height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s"></div></div>
+<div id="modelPct" class="hint"></div></div>
+<button id="modelBtn" onclick="downloadModel()" style="margin-top:8px">Download model</button></div>
+<div class="hint">Qwen2.5-Coder-7B Q4_K_M (~4.7 GB) from Hugging Face, saved to models/coding/. Required once; the app then starts the model server automatically.</div>
 </div>
 <div id="main">
 <div id="side"><h4>Recent conversations</h4><div id="s-chats"></div>
@@ -249,7 +261,14 @@ async function resumeChat(name){
  log.scrollTop=log.scrollHeight;statusEl.textContent='';loadSessions();refresh();
 }
 async function toggleSettings(){const p=document.getElementById('settingsPanel');const show=p.style.display==='none';p.style.display=show?'block':'none';if(show)loadSettings()}
-async function loadSettings(){try{const s=await api('/api/settings');document.getElementById('autoSaveSel').value=String(s.autosave_minutes)}catch(e){}loadSkills()}
+async function loadSettings(){try{const s=await api('/api/settings');document.getElementById('autoSaveSel').value=String(s.autosave_minutes)}catch(e){}loadSkills();loadModel()}
+function gb(n){return (n/1073741824).toFixed(2)+' GB'}
+async function loadModel(){try{const m=await api('/api/model_status');const st=document.getElementById('modelStatus'),btn=document.getElementById('modelBtn'),wrap=document.getElementById('modelBarWrap');
+ if(m.present){st.textContent='ready · '+gb(m.size);btn.style.display='none';wrap.style.display='none'}
+ else if(m.downloading){const pct=m.total?Math.round(m.done/m.total*100):0;st.textContent='downloading '+(m.name||'model')+'…';btn.disabled=true;btn.textContent='Downloading…';wrap.style.display='block';document.getElementById('modelBarIn').style.width=pct+'%';document.getElementById('modelPct').textContent=(pct?pct+'% · ':'')+gb(m.done)+(m.total?' / '+gb(m.total):'');setTimeout(loadModel,1500)}
+ else{st.textContent=m.error?'download failed: '+m.error:'not installed';btn.disabled=false;btn.textContent='Download model';wrap.style.display='none'}
+}catch(e){}}
+async function downloadModel(){const r=await api('/api/model_download',{method:'POST'});if(r.error)document.getElementById('modelStatus').textContent=r.error;loadModel()}
 document.getElementById('autoSaveSel').onchange=async e=>{await api('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({autosave_minutes:parseInt(e.target.value,10)})})};
 document.getElementById('modeSel').onchange=async e=>{await api('/api/mode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:e.target.value})});refresh()};
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
@@ -327,6 +346,8 @@ class WebUI:
         self.disabled_skills = set(settings.get("disabled_skills", []))
         self._apply_skill_filter()
         self.agent._tool_ctx.approver = self._make_approver()
+        self._dl_lock = threading.Lock()
+        self._dl = {"state": "idle", "done": 0, "total": 0, "error": ""}
 
     def _apply_skill_filter(self):
         agent = self.agent
@@ -715,6 +736,90 @@ public static class FolderPicker
             {"ok": True, "disabled": sorted(self.disabled_skills)}
         )
 
+    def _model_path(self):
+        return os.path.join(
+            cfgmod.ROOT, "models", "coding", MODEL_NAME
+        )
+
+    async def model_status(self, request):
+        path = self._model_path()
+        present = os.path.isfile(path)
+        size = os.path.getsize(path) if present else 0
+        with self._dl_lock:
+            dl = dict(self._dl)
+        return web.json_response(
+            {
+                "name": MODEL_NAME,
+                "present": present,
+                "size": size,
+                "downloading": dl["state"] == "downloading",
+                "done": dl["done"],
+                "total": dl["total"],
+                "error": dl["error"],
+            }
+        )
+
+    async def model_download(self, request):
+        if os.path.isfile(self._model_path()):
+            return web.json_response({"ok": True, "present": True})
+        with self._dl_lock:
+            if self._dl["state"] == "downloading":
+                return web.json_response({"ok": True, "downloading": True})
+            self._dl = {
+                "state": "downloading", "done": 0, "total": 0, "error": ""
+            }
+        threading.Thread(
+            target=self._download_model, daemon=True
+        ).start()
+        return web.json_response({"ok": True, "downloading": True})
+
+    def _download_model(self):
+        path = self._model_path()
+        part = path + ".part"
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            req = urllib.request.Request(
+                MODEL_URL, headers={"User-Agent": "zcoder/1.0"}
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp, open(
+                part, "wb"
+            ) as f:
+                total = int(resp.headers.get("Content-Length") or 0)
+                with self._dl_lock:
+                    self._dl["total"] = total
+                done = 0
+                while True:
+                    chunk = resp.read(1 << 20)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+                    done += len(chunk)
+                    with self._dl_lock:
+                        self._dl["done"] = done
+            os.replace(part, path)
+            with self._dl_lock:
+                self._dl["state"] = "done"
+            print("model download complete:", path)
+            # server may have been missing the model at startup; retry now
+            threading.Thread(
+                target=_ensure_server,
+                args=(cfgmod.ROOT, self.cfg),
+                daemon=True,
+            ).start()
+        except Exception as e:
+            try:
+                os.remove(part)
+            except OSError:
+                pass
+            with self._dl_lock:
+                self._dl = {
+                    "state": "error",
+                    "done": 0,
+                    "total": 0,
+                    "error": str(e)[:300],
+                }
+            print("model download failed:", e)
+
     async def new_chat(self, request):
         self._autosave(force=True)
         self.agent.reset()
@@ -936,6 +1041,8 @@ def create_app(cfg):
     app.router.add_post("/api/settings", ui.set_settings)
     app.router.add_get("/api/skills", ui.list_skills)
     app.router.add_post("/api/skills", ui.set_skills)
+    app.router.add_get("/api/model_status", ui.model_status)
+    app.router.add_post("/api/model_download", ui.model_download)
     app.router.add_get("/api/sessions", ui.sessions)
     app.router.add_post("/api/resume", ui.resume)
     app.router.add_post("/api/decision", ui.decision)
