@@ -24,7 +24,7 @@ python -m agent.webui
 
 ### Release build
 
-Prebuilt Windows packages are on the [Releases](https://github.com/zaidaithammou/Z-Coder/releases) page (`zcoder-vX.Y.Z-windows.zip`). Extract and run `zcoder.exe`; it serves the UI at http://127.0.0.1:8091 and opens it in your browser. You still need a running llama-server on `127.0.0.1:8090` (any install works), or place `llama-server.exe` under `applications/llama_cpp/` and the model under `models/coding/` inside the extracted folder for auto-start. Voice input additionally requires `faster-whisper` + `av` (bundled in the release exe; `pip install faster-whisper av` for source runs).
+Prebuilt Windows packages are on the [Releases](https://github.com/zaidaithammou/Z-Pulse/releases) page (`zcoder-vX.Y.Z-windows.zip`). Extract and run `zcoder.exe`; it serves the UI at http://127.0.0.1:8091 and opens it in your browser. The model itself is not in the repo or the zip (4.7 GB): open Settings in the app and click **Download model** to fetch Qwen2.5-Coder-7B Q4_K_M from Hugging Face into `models/coding/` with live progress, or download it manually. You still need a running llama-server on `127.0.0.1:8090` (any install works), or place `llama-server.exe` under `applications/llama_cpp/` and the model under `models/coding/` inside the extracted folder for auto-start. Voice input additionally requires `faster-whisper` + `av` (bundled in the release exe; `pip install faster-whisper av` for source runs).
 
 ## Hardware
 
