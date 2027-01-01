@@ -55,6 +55,19 @@ DEFAULTS = {
         os.path.expanduser(r"~\.agents\skills"),
         os.path.expandvars(r"%APPDATA%\devin\skills"),
     ],
+    # discovered skills excluded from the agent (non-coding helpers that
+    # share the same global skill dirs, e.g. video/promo and meta tools)
+    "skill_blocklist": [
+        "brag",
+        "hyperframes",
+        "hyperframes-cli",
+        "hyperframes-registry",
+        "media-use",
+        "ponytail-gain",
+        "ponytail-help",
+        "project-engineering-orchestrator",
+        "wifi-optimizer",
+    ],
     # skills auto-injected when their keywords match a user request
     "skill_match_threshold": 4,
     "max_auto_skills": 2,

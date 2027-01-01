@@ -1,4 +1,4 @@
-"""PyInstaller entry point for the Z Coder desktop app."""
+"""PyInstaller entry point for the Z Pulse desktop app."""
 
 from agent.webui import main
 

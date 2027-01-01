@@ -63,7 +63,7 @@ def _event_printer(kind, data):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="zcoder", description="Z Coder — local agentic CLI")
+    ap = argparse.ArgumentParser(prog="zcoder", description="Z Pulse — local agentic CLI")
     ap.add_argument("--base-url", default=None)
     ap.add_argument("--model", default=None)
     ap.add_argument("--workspace", default=None)
@@ -118,7 +118,7 @@ def main(argv=None):
 
     cfg["approver"] = approve
     agent = Agent(cfg, on_event=on_event)
-    print(f"Z Coder — model={cfg['model']} api={cfg['base_url']}")
+    print(f"Z Pulse — model={cfg['model']} api={cfg['base_url']}")
     print(f"workspace={agent.root}")
     print(
         f"skills={len(agent.skills)} discovered — /skills to list, /help for commands\n"
@@ -288,7 +288,7 @@ def main(argv=None):
             )
             continue
         if reply:
-            print(f"\033[34mzcoder>\033[0m {reply}\n")
+            print(f"\033[34mzpulse>\033[0m {reply}\n")
 
     print("bye")
     return 0

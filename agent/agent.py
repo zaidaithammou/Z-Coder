@@ -160,6 +160,11 @@ class Agent:
         self._all_skills = skills_mod.discover(
             cfg["skill_dirs"], aliases=cfg.get("skill_aliases")
         )
+        block = set(cfg.get("skill_blocklist", []))
+        if block:
+            self._all_skills = {
+                k: v for k, v in self._all_skills.items() if k not in block
+            }
         self.skills = dict(self._all_skills)
         self.specs, self.dispatch = tools_mod.build_tools(self.skills)
         self.messages = []

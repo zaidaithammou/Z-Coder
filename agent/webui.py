@@ -1,4 +1,4 @@
-"""Web UI for Z Coder, aiohttp server (already in the venv).
+"""Web UI for Z Pulse, aiohttp server (already in the venv).
 
 Serves a single-page chat interface plus a JSON/SSE API on top of the same
 Agent used by the CLI. Command approvals that would block on input() in the
@@ -32,7 +32,7 @@ MODEL_URL = (
 )
 
 INDEX_HTML = r"""<!doctype html>
-<html><head><meta charset="utf-8"><title>Z Coder</title>
+<html><head><meta charset="utf-8"><title>Z Pulse</title>
 <style>
 :root{--bg:#0b0e14;--panel:#12161f;--panel2:#171d29;--border:#242c3b;--fg:#e8eaf0;--dim:#7d8698;--acc:#5b8cff;--acc2:#7c5bff;--ok:#3fb96f;--warn:#e0a93e;--err:#e05e5e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Segoe UI",system-ui,sans-serif;height:100vh;display:flex;flex-direction:column}
@@ -108,7 +108,7 @@ button.primary:disabled{opacity:.5;cursor:default}
 .hint{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.45}
 #chat{flex:1;display:flex;flex-direction:column;min-width:0}
 #log{flex:1;overflow-y:auto;padding:22px 26px;display:flex;flex-direction:column;gap:12px}
-#log:empty::before{content:"Ask Z Coder anything. Type below or tap the mic.";margin:auto;color:var(--dim);font-size:15px;text-align:center;opacity:.6}
+#log:empty::before{content:"Ask Z Pulse anything. Type below or tap the mic.";margin:auto;color:var(--dim);font-size:15px;text-align:center;opacity:.6}
 .msg{max-width:78%;padding:11px 15px;border-radius:14px;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.55}
 .user{align-self:flex-end;background:#1a2540;border:1px solid #2b3f6b;border-bottom-right-radius:4px}
 .agent{align-self:flex-start;background:var(--panel2);border:1px solid var(--border);border-bottom-left-radius:4px}
@@ -135,7 +135,7 @@ button.primary:disabled{opacity:.5;cursor:default}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style></head><body>
 <header>
-<span class="brand"><span class="brand-row"><span class="bz" title="Z"><span class="bz-in"><span class="z-lat">Z</span><span class="z-ber">ⵣ</span></span></span> Coder</span><span class="brand-sub">based on <b id="m-model">…</b></span></span>
+<span class="brand"><span class="brand-row"><span class="bz" title="Z"><span class="bz-in"><span class="z-lat">Z</span><span class="z-ber">ⵣ</span></span></span> Pulse</span><span class="brand-sub">based on <b id="m-model">…</b></span></span>
 <span class="spacer"></span>
 <button onclick="newChat()">New chat</button>
 <button onclick="toggleSettings()" title="Settings">Settings</button>
@@ -171,7 +171,7 @@ button.primary:disabled{opacity:.5;cursor:default}
 <h4>Workspace</h4><div id="s-ws">…</div><h4>Evidence</h4><div id="s-ev">…</div><h4>Last verification</h4><div id="s-ver">…</div><h4>Skills matched</h4><div id="s-sk">…</div>
 </div></div>
 <div id="chat"><div id="log"></div><div id="status"></div>
-<div id="compose"><div id="composeBox"><span class="mode-wrap"><select id="modeSel" title="Command execution mode"><option value="restricted">restricted</option><option value="trusted">trusted</option></select><span id="m-mode"></span></span><span class="sep"></span><textarea id="input" placeholder="Ask Z Coder… (Enter to send, Shift+Enter for newline)"></textarea><button id="micBtn" onclick="toggleMic()" title="Voice input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button><button class="primary" id="sendBtn" onclick="send()">Send</button></div></div>
+<div id="compose"><div id="composeBox"><span class="mode-wrap"><select id="modeSel" title="Command execution mode"><option value="restricted">restricted</option><option value="trusted">trusted</option></select><span id="m-mode"></span></span><span class="sep"></span><textarea id="input" placeholder="Ask Z Pulse… (Enter to send, Shift+Enter for newline)"></textarea><button id="micBtn" onclick="toggleMic()" title="Voice input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button><button class="primary" id="sendBtn" onclick="send()">Send</button></div></div>
 </div></div>
 <script>
 const log=document.getElementById('log'),input=document.getElementById('input'),statusEl=document.getElementById('status');
@@ -1099,7 +1099,7 @@ def _ensure_server(root, cfg):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="zcoder", description="Z Coder web UI")
+    ap = argparse.ArgumentParser(prog="zcoder", description="Z Pulse web UI")
     ap.add_argument("--port", type=int, default=8091)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--workspace", default=None)
@@ -1125,7 +1125,7 @@ def main(argv=None):
     host = "127.0.0.1" if "localhost" in args.host else args.host
     url = f"http://{host}:{args.port}"
     print(
-        f"Z Coder Web UI on {url} - "
+        f"Z Pulse Web UI on {url} - "
         f"model={cfg['model']} mode={ui.agent.command_mode} ws={ui.agent.root}"
     )
     root = _project_root()
